@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "run_id": "7a3c4d87",
+    "name": "v1-baseline",
+    "timestamp": "2026-12-30T18:10:18",
+    "duration_seconds": 45.8,
+    "config": {
+      "name": "v1-baseline",
+      "docs_dir": "docs/handbook",
+      "embed_model": "nomic-embed-text",
+      "model": "qwen2.5:1.5b",
+      "judge_model": "gemma4:e4b",
+      "chunk_size": 150,
+      "overlap_sentences": 1,
+      "top_k": 4,
+      "min_score": 0.0,
+      "temperature": 0,
+      "doc_prefix": "search_document: ",
+      "query_prefix": "search_query: ",
+      "cache_dir": ".rag_cache",
+      "system_prompt": "You answer questions about the Acme Robotics Employee Handbook.\nUse ONLY the numbered context passages provided.\nIf the answer is not in them, reply exactly: \"I don't know based on the handbook.\"\nIf a specific rule overrides a general one, follow the specific rule.\nBe concise and cite the sources you used like [1], [2]."
+    },
+    "dataset": "dataset.jsonl",
+    "dataset_sha": "700d491e4e91",
+    "n_cases": 5,
+    "tag": "tricky",
+    "limit": 5,
+    "scorers": [
+      "must_contain",
+      "retrieval_hit",
+      "evidence_recall",
+      "reciprocal_rank",
+      "latency_ok"
+    ],
+    "workers": 1,
+    "judge_model": null,
+    "judge_votes": null
+  },
+  "results": [
+    {
+      "id": "q010",
+      "question": "Who must injuries and near-misses be reported to, and within what timeframe?",
+      "tags": [
+        "tricky"
+      ],
+      "expected": "The Safety Officer, within 24 hours",
+      "answer": "Injuries and near-misses must be reported to the Safety Officer within 24 hours.",
+      "sources": [
+        "code_of_conduct.txt",
+        "expenses_and_equipment.txt",
+        "health_and_safety.txt",
+        "security_and_ai_usage.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Health and Safety | Incident Reporting:\nAll injuries and near-misses must be reported to the Safety Officer within 24 hours, even if no one was hurt. Reporting a near-miss is never grounds for discipline.",
+        "Acme Robotics Employee Handbook: Security and AI Usage | Incident Reporting:\nAny suspected security incident must be reported to security@acmerobotics.example within one hour. Employees who report promptly in good faith will not be disciplined for honest mistakes.",
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Lost or Stolen Equipment:\nLost or stolen company devices must be reported to the IT helpdesk within 24 hours. The employee is not charged for the first loss, but a second loss within a 36-month period may require a $250 replacement fee.",
+        "Acme Robotics Employee Handbook: Code of Conduct | Respectful Workplace:\nHarassment and discrimination of any kind are prohibited. Employees who experience or witness inappropriate behavior should report it to HR or to the confidential ethics hotline. Retaliation against anyone who reports in good faith is itself a serious violation."
+      ],
+      "latency": 10.314,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 10.31
+        }
+      }
+    },
+    {
+      "id": "q021",
+      "question": "I have been employed for 4 years and have 7 unused vacation days. How many can I carry over to next year?",
+      "tags": [
+        "tricky"
+      ],
+      "expected": "5 days (the other 2 are forfeited on December 31)",
+      "answer": "You can carry over 5 unused vacation days to the next calendar year.",
+      "sources": [
+        "compensation_and_performance.txt",
+        "general_policies.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: General Policies | Time Off Policy:\nNew employees receive 15 vacation days per year. After 3 years of continuous service, this increases to 20 days per year. Up to 5 unused vacation days may be carried over into the next calendar year; any days above 5 are forfeited on December 31. The company is officially closed between December 25 and January 1. These closure days do not count against an employee's accrued vacation balance.",
+        "Acme Robotics Employee Handbook: General Policies | Sick Leave:\nEvery employee receives 10 paid sick days per year, separate from vacation. Sick days do not carry over. A doctor's note is required only if an employee is out for more than 3 consecutive days.",
+        "Acme Robotics Employee Handbook: General Policies | Remote Work Policy:\nEmployees may work remotely up to 3 days per week. However, Tuesdays and Thursdays are mandatory in-office days for all staff, regardless of role. The primary headquarters is located in Pittsburgh, Pennsylvania, and a second regional office is located in Austin, Texas. Working remotely from outside the United States for more than 10 days per year requires written approval from HR for tax and legal reasons.",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Promotions:\nPromotion decisions are made once per year, effective April 1. An employee must have spent at least 12 months in their current level and have received a rating of 4 or higher in the most recent December review."
+      ],
+      "latency": 8.377,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 8.38
+        }
+      }
+    },
+    {
+      "id": "q022",
+      "question": "If I receive a performance rating of 2 in December, am I eligible for the annual bonus?",
+      "tags": [
+        "tricky",
+        "yes-no"
+      ],
+      "expected": "No. Employees rated 1 or 2 in December are not eligible",
+      "answer": "No, based on the information provided, you are not eligible for the annual bonus. The rule states that employees rated 1 or 2 in December are not eligible.",
+      "sources": [
+        "compensation_and_performance.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Compensation and Performance | Annual Bonus:\nFull-time employees are eligible for an annual bonus targeted at 8% of base salary for individual contributors and 15% for managers. Bonuses are paid in the first paycheck of March. Employees must be employed on December 31 of the performance year to receive the bonus. Employees rated 1 or 2 in December are not eligible.",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Performance Reviews:\nPerformance reviews happen twice per year, in June and December. The December review determines salary adjustments and bonus eligibility. Employees write a self-assessment two weeks before each review meeting. Ratings use a 5-point scale, where 3 means \"meets expectations.\"",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Promotions:\nPromotion decisions are made once per year, effective April 1. An employee must have spent at least 12 months in their current level and have received a rating of 4 or higher in the most recent December review.",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Retirement Plan:\nThe company offers a 401(k) plan. It matches 100% of employee contributions up to 4% of salary. Matching contributions vest after 2 years of service. Employees are eligible to enroll on the first day of the month after their hire date."
+      ],
+      "latency": 8.687,
+      "scores": {
+        "must_contain": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 8.69
+        }
+      }
+    },
+    {
+      "id": "q023",
+      "question": "My company-issued laptop was stolen for the first time. How much is the replacement fee?",
+      "tags": [
+        "tricky"
+      ],
+      "expected": "Nothing. The employee is not charged for the first loss",
+      "answer": "The replacement fee for the first loss of a company-issued laptop is $250.",
+      "sources": [
+        "expenses_and_equipment.txt",
+        "it_and_support.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Lost or Stolen Equipment:\nLost or stolen company devices must be reported to the IT helpdesk within 24 hours. The employee is not charged for the first loss, but a second loss within a 36-month period may require a $250 replacement fee.",
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Equipment Provisioning:\nCompany-issued laptops are refreshed on a standard 36-month cycle. Engineers who work with simulation or 3D CAD software may request a high-performance laptop, which requires approval from their director. Upon joining the company, each new employee receives a one-time home-office stipend of $500 to purchase ergonomic chairs, desks, or monitors. This stipend is paid out in the first paycheck and does not require receipt submission, though it is taxable income.",
+        "Acme Robotics Employee Handbook: IT and Support | First Week Checklist:\nOn day one, new employees receive their laptop and set up the password manager and multi-factor authentication. By the end of the first week they must complete the security awareness training and sign the acceptable use policy.",
+        "Acme Robotics Employee Handbook: IT and Support | Software Requests:\nGeneral software subscriptions costing less than $50 per month need only direct manager approval. Subscriptions at or above $50 per month also need IT approval. AI tool subscriptions follow a stricter rule, described in the Security and AI Usage document, and always need both the IT Security Lead and the direct manager, regardless of price."
+      ],
+      "latency": 9.801,
+      "scores": {
+        "must_contain": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 9.8
+        }
+      }
+    },
+    {
+      "id": "q024",
+      "question": "Can a visitor enter an active robot cell if they are constantly escorted by an employee?",
+      "tags": [
+        "tricky",
+        "yes-no"
+      ],
+      "expected": "No. Visitors may never enter an active robot cell, even when escorted",
+      "answer": "Based on the information provided in the context, visitors must be escorted at all times and may not enter an active robot cell under any circumstances. Therefore, a visitor cannot enter an active robot cell if they are constantly escorted by an employee.",
+      "sources": [
+        "health_and_safety.txt",
+        "offices_and_facilities.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Health and Safety | Robot Lab Access:\nOnly employees who have completed the Robot Cell Safety course may enter an active robot cell. The course must be renewed every 12 months. Visitors must be escorted at all times and may not enter an active robot cell under any circumstances.",
+        "Acme Robotics Employee Handbook: Offices and Facilities | Visitors:\nAll visitors must sign in at reception, wear a visitor badge, and be escorted by an employee. Visitors may not photograph the lab or any product designs.",
+        "Acme Robotics Employee Handbook: Health and Safety | Emergency Stop and Lockout:\nEvery robot cell has a red emergency stop button. Anyone who sees a dangerous situation must press it immediately without waiting for permission. Before performing maintenance on a robot, the technician must apply a personal lockout/tagout lock; no one else may remove it.",
+        "Acme Robotics Employee Handbook: Offices and Facilities | Pittsburgh Headquarters:\nThe Pittsburgh headquarters houses engineering, the machining area, and the main robot test lab. Badge access to the building is available from 6:00 AM to 9:00 PM on weekdays. Employee parking is free in the lot behind the building; visitor parking is in the front lot."
+      ],
+      "latency": 8.624,
+      "scores": {
+        "must_contain": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 8.62
+        }
+      }
+    }
+  ]
+}

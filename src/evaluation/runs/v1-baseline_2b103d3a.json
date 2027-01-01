@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "run_id": "2b103d3a",
+    "name": "v1-baseline",
+    "timestamp": "2026-12-30T18:04:02",
+    "duration_seconds": 49.6,
+    "config": {
+      "name": "v1-baseline",
+      "docs_dir": "docs/handbook",
+      "embed_model": "nomic-embed-text",
+      "model": "qwen2.5:1.5b",
+      "judge_model": "gemma4:e4b",
+      "chunk_size": 150,
+      "overlap_sentences": 1,
+      "top_k": 4,
+      "min_score": 0.0,
+      "temperature": 0,
+      "doc_prefix": "search_document: ",
+      "query_prefix": "search_query: ",
+      "cache_dir": ".rag_cache",
+      "system_prompt": "You answer questions about the Acme Robotics Employee Handbook.\nUse ONLY the numbered context passages provided.\nIf the answer is not in them, reply exactly: \"I don't know based on the handbook.\"\nIf a specific rule overrides a general one, follow the specific rule.\nBe concise and cite the sources you used like [1], [2]."
+    },
+    "dataset": "dataset.jsonl",
+    "dataset_sha": "700d491e4e91",
+    "n_cases": 5,
+    "tag": null,
+    "limit": 5,
+    "scorers": [
+      "must_contain",
+      "abstains_correctly",
+      "retrieval_hit",
+      "evidence_recall",
+      "reciprocal_rank",
+      "latency_ok"
+    ],
+    "workers": 1,
+    "judge_model": null,
+    "judge_votes": null
+  },
+  "results": [
+    {
+      "id": "q001",
+      "question": "How many vacation days do new employees get?",
+      "tags": [
+        "easy"
+      ],
+      "expected": "15 vacation days per year",
+      "answer": "New employees receive 15 vacation days per year.",
+      "sources": [
+        "expenses_and_equipment.txt",
+        "general_policies.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: General Policies | Time Off Policy:\nNew employees receive 15 vacation days per year. After 3 years of continuous service, this increases to 20 days per year. Up to 5 unused vacation days may be carried over into the next calendar year; any days above 5 are forfeited on December 31. The company is officially closed between December 25 and January 1. These closure days do not count against an employee's accrued vacation balance.",
+        "Acme Robotics Employee Handbook: General Policies | Sick Leave:\nEvery employee receives 10 paid sick days per year, separate from vacation. Sick days do not carry over. A doctor's note is required only if an employee is out for more than 3 consecutive days.",
+        "Acme Robotics Employee Handbook: General Policies | Remote Work Policy:\nEmployees may work remotely up to 3 days per week. However, Tuesdays and Thursdays are mandatory in-office days for all staff, regardless of role. The primary headquarters is located in Pittsburgh, Pennsylvania, and a second regional office is located in Austin, Texas. Working remotely from outside the United States for more than 10 days per year requires written approval from HR for tax and legal reasons.",
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Equipment Provisioning:\nCompany-issued laptops are refreshed on a standard 36-month cycle. Engineers who work with simulation or 3D CAD software may request a high-performance laptop, which requires approval from their director. Upon joining the company, each new employee receives a one-time home-office stipend of $500 to purchase ergonomic chairs, desks, or monitors. This stipend is paid out in the first paycheck and does not require receipt submission, though it is taxable income."
+      ],
+      "latency": 12.249,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "abstains_correctly": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 12.25
+        }
+      }
+    },
+    {
+      "id": "q002",
+      "question": "What is the maximum value of gifts an employee can accept from a single vendor per year?",
+      "tags": [
+        "easy"
+      ],
+      "expected": "$100 per year from any single source",
+      "answer": "$100 per year.",
+      "sources": [
+        "code_of_conduct.txt",
+        "compensation_and_performance.txt",
+        "learning_and_development.txt",
+        "security_and_ai_usage.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Code of Conduct | Gifts and Hospitality:\nEmployees may accept gifts from vendors or customers worth up to $100 per year from any single source. Anything above that must be declined or reported to the Compliance team. Cash gifts are never allowed, regardless of amount.",
+        "Acme Robotics Employee Handbook: Security and AI Usage | AI Subscriptions and Training:\nRequests for new AI tool subscriptions must be approved by BOTH the IT Security Lead and the employee's direct manager. While the general annual learning budget is $1,200, AI-specific training certifications are strictly capped at $500 per year within that same budget. The company does not reimburse for personal AI subscriptions (e.g., ChatGPT Plus, Claude Pro, Midjourney).",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Annual Bonus:\nFull-time employees are eligible for an annual bonus targeted at 8% of base salary for individual contributors and 15% for managers. Bonuses are paid in the first paycheck of March. Employees must be employed on December 31 of the performance year to receive the bonus. Employees rated 1 or 2 in December are not eligible.",
+        "Acme Robotics Employee Handbook: Learning and Development | Annual Learning Budget:\nEvery full-time employee has a dedicated learning budget of $1,200 per calendar year. This budget can be used for professional courses, technical books, and industry conferences. Part-time employees receive a prorated budget of $600 per calendar year. Unused budget does not roll over to the next year."
+      ],
+      "latency": 8.983,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "abstains_correctly": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 8.98
+        }
+      }
+    },
+    {
+      "id": "q003",
+      "question": "How many paid sick days do employees receive per year?",
+      "tags": [
+        "easy"
+      ],
+      "expected": "10 paid sick days",
+      "answer": "Every employee receives 10 paid sick days per year.",
+      "sources": [
+        "compensation_and_performance.txt",
+        "general_policies.txt",
+        "learning_and_development.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: General Policies | Sick Leave:\nEvery employee receives 10 paid sick days per year, separate from vacation. Sick days do not carry over. A doctor's note is required only if an employee is out for more than 3 consecutive days.",
+        "Acme Robotics Employee Handbook: General Policies | Time Off Policy:\nNew employees receive 15 vacation days per year. After 3 years of continuous service, this increases to 20 days per year. Up to 5 unused vacation days may be carried over into the next calendar year; any days above 5 are forfeited on December 31. The company is officially closed between December 25 and January 1. These closure days do not count against an employee's accrued vacation balance.",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Annual Bonus:\nFull-time employees are eligible for an annual bonus targeted at 8% of base salary for individual contributors and 15% for managers. Bonuses are paid in the first paycheck of March. Employees must be employed on December 31 of the performance year to receive the bonus. Employees rated 1 or 2 in December are not eligible.",
+        "Acme Robotics Employee Handbook: Learning and Development | Annual Learning Budget:\nEvery full-time employee has a dedicated learning budget of $1,200 per calendar year. This budget can be used for professional courses, technical books, and industry conferences. Part-time employees receive a prorated budget of $600 per calendar year. Unused budget does not roll over to the next year."
+      ],
+      "latency": 8.684,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "abstains_correctly": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 8.68
+        }
+      }
+    },
+    {
+      "id": "q004",
+      "question": "When are performance reviews conducted?",
+      "tags": [
+        "easy"
+      ],
+      "expected": "Twice a year, in June and December",
+      "answer": "Performance reviews happen twice per year, in June and December.",
+      "sources": [
+        "code_of_conduct.txt",
+        "compensation_and_performance.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Compensation and Performance | Performance Reviews:\nPerformance reviews happen twice per year, in June and December. The December review determines salary adjustments and bonus eligibility. Employees write a self-assessment two weeks before each review meeting. Ratings use a 5-point scale, where 3 means \"meets expectations.\"",
+        "Acme Robotics Employee Handbook: Compensation and Performance | Promotions:\nPromotion decisions are made once per year, effective April 1. An employee must have spent at least 12 months in their current level and have received a rating of 4 or higher in the most recent December review.",
+        "Acme Robotics Employee Handbook: Code of Conduct | Conflicts of Interest:\nEmployees must disclose outside employment, board seats, and financial interests in competitors, suppliers, or customers. Outside work in robotics or automation requires written approval from HR.",
+        "Acme Robotics Employee Handbook: Code of Conduct | Respectful Workplace:\nHarassment and discrimination of any kind are prohibited. Employees who experience or witness inappropriate behavior should report it to HR or to the confidential ethics hotline. Retaliation against anyone who reports in good faith is itself a serious violation."
+      ],
+      "latency": 7.447,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "abstains_correctly": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 7.45
+        }
+      }
+    },
+    {
+      "id": "q005",
+      "question": "What is the personal vehicle mileage reimbursement rate?",
+      "tags": [
+        "easy"
+      ],
+      "expected": "$0.70 per mile",
+      "answer": "$0.70 per mile.",
+      "sources": [
+        "expenses_and_equipment.txt",
+        "learning_and_development.txt",
+        "security_and_ai_usage.txt"
+      ],
+      "contexts": [
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Travel and Expense Reimbursement:\nWhen traveling for official company business, meals are reimbursed up to a maximum of $40 per day. Alcohol is never reimbursable. Lodging is reimbursed up to $200 per night in standard cities and up to $300 per night in New York, San Francisco, and Boston. Flights must be booked in economy class through the Spendly Travel portal at least 14 days in advance whenever possible. Personal vehicle mileage is reimbursed at $0.70 per mile.",
+        "Acme Robotics Employee Handbook: Learning and Development | Tuition Reimbursement:\nSeparate from the learning budget, the company reimburses up to $5,000 per year for degree-granting programs related to the employee's role, after 1 year of employment. Reimbursement requires a grade of B or higher. Employees who leave within 12 months of reimbursement must repay it.",
+        "Acme Robotics Employee Handbook: Security and AI Usage | AI Subscriptions and Training:\nRequests for new AI tool subscriptions must be approved by BOTH the IT Security Lead and the employee's direct manager. While the general annual learning budget is $1,200, AI-specific training certifications are strictly capped at $500 per year within that same budget. The company does not reimburse for personal AI subscriptions (e.g., ChatGPT Plus, Claude Pro, Midjourney).",
+        "Acme Robotics Employee Handbook: Expenses and Equipment | Equipment Provisioning:\nCompany-issued laptops are refreshed on a standard 36-month cycle. Engineers who work with simulation or 3D CAD software may request a high-performance laptop, which requires approval from their director. Upon joining the company, each new employee receives a one-time home-office stipend of $500 to purchase ergonomic chairs, desks, or monitors. This stipend is paid out in the first paycheck and does not require receipt submission, though it is taxable income."
+      ],
+      "latency": 12.249,
+      "scores": {
+        "must_contain": {
+          "score": 1.0,
+          "missing": []
+        },
+        "abstains_correctly": {
+          "score": null
+        },
+        "retrieval_hit": {
+          "score": 1.0
+        },
+        "evidence_recall": {
+          "score": 1.0,
+          "missing": []
+        },
+        "reciprocal_rank": {
+          "score": 1.0,
+          "rank": 1
+        },
+        "latency_ok": {
+          "score": 1.0,
+          "seconds": 12.25
+        }
+      }
+    }
+  ]
+}
